@@ -1,50 +1,188 @@
-# Welcome to your Expo app 👋
+# Direct Credit CRM Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native mobile application for Direct Credit CRM system, converted from the original Next.js TypeScript web application.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Authentication System**
+  - User login with email/password
+  - Two-factor authentication (OTP)
+  - User registration
+  - Password reset functionality
+  - Email verification
 
-   ```bash
-   npm install
-   ```
+- **Dashboard**
+  - Overview statistics
+  - Recent activities
+  - Quick actions
+  - Real-time data visualization
 
-2. Start the app
+- **User Management**
+  - User listing with search and filters
+  - User profile management
+  - Role-based access control
+  - Permission management
 
-   ```bash
-   npx expo start
-   ```
+- **Customer Management**
+  - Customer data management
+  - Application tracking
+  - Activity logs
 
-In the output, you'll find options to open the app in a
+- **Navigation**
+  - Bottom tab navigation
+  - Drawer navigation
+  - Stack navigation for auth flows
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Technology Stack
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- **Framework**: React Native with Expo
+- **Language**: TypeScript
+- **UI Library**: React Native Paper (Material Design)
+- **Navigation**: React Navigation v7
+- **State Management**: React Context API
+- **HTTP Client**: Axios
+- **Storage**: AsyncStorage
+- **Forms**: React Hook Form
+- **Charts**: React Native Chart Kit
+- **Icons**: React Native Vector Icons
 
-## Get a fresh project
+## Project Structure
 
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+├── components/          # Reusable components
+│   ├── container/      # Container components
+│   └── navigation/     # Navigation components
+├── context/            # React Context providers
+├── screens/            # Screen components
+│   ├── auth/          # Authentication screens
+│   ├── dashboard/     # Dashboard screens
+│   ├── users/         # User management screens
+│   ├── customers/     # Customer management screens
+│   ├── permissions/   # Permission management screens
+│   └── profile/       # Profile screens
+├── services/           # API services
+└── theme/             # Theme configuration
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Getting Started
 
-## Learn more
+### Prerequisites
 
-To learn more about developing your project with Expo, look at the following resources:
+- Node.js (v16 or higher)
+- npm or yarn
+- Expo CLI
+- iOS Simulator (for iOS development)
+- Android Studio (for Android development)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Installation
 
-## Join the community
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd DCCRMMobile
+```
 
-Join our community of developers creating universal apps.
+2. Install dependencies:
+```bash
+npm install
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+3. Start the development server:
+```bash
+npm start
+```
+
+4. Run on specific platforms:
+```bash
+# iOS
+npm run ios
+
+# Android
+npm run android
+
+# Web
+npm run web
+```
+
+## Configuration
+
+### Environment Variables
+
+Create a `.env` file in the root directory:
+
+```env
+EXPO_PUBLIC_API_URL=http://localhost:3001/api/v1
+```
+
+### API Configuration
+
+The app is configured to work with the existing backend API. Make sure your backend server is running and accessible.
+
+## Key Features Converted from Web App
+
+### 1. Authentication System
+- Converted from Next.js pages to React Native screens
+- Replaced `localStorage` with `AsyncStorage`
+- Replaced `react-hot-toast` with `react-native-toast-message`
+- Maintained the same API endpoints and authentication flow
+
+### 2. UI Components
+- Converted Material-UI components to React Native Paper
+- Replaced CSS styling with React Native StyleSheet
+- Maintained the same visual design and user experience
+
+### 3. Navigation
+- Implemented React Navigation instead of Next.js routing
+- Created custom tab bar and drawer components
+- Maintained the same navigation structure
+
+### 4. State Management
+- Kept the same Context API structure
+- Adapted for React Native lifecycle
+- Maintained the same state management patterns
+
+### 5. API Integration
+- Adapted axios configuration for React Native
+- Replaced `localStorage` with `AsyncStorage` for token storage
+- Maintained the same API endpoints and data structures
+
+## Development
+
+### Code Style
+- TypeScript for type safety
+- ESLint for code linting
+- Prettier for code formatting
+
+### Testing
+- Unit tests for utilities and services
+- Integration tests for API calls
+- E2E tests for critical user flows
+
+## Building for Production
+
+### iOS
+```bash
+expo build:ios
+```
+
+### Android
+```bash
+expo build:android
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For support and questions, please contact the development team or create an issue in the repository.
